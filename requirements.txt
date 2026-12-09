@@ -1,0 +1,7 @@
+pandas
+numpy
+scipy
+statsmodels
+great_expectations
+matplotlib
+seaborn
