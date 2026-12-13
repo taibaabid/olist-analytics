@@ -1,0 +1,1007 @@
+{
+  "name": "olist_semantic_model",
+  "id": "39b7f2ba-1dc0-4cb3-8ef4-59e9cb9953dc",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "gold_dim_customer",
+        "lineageTag": "d531b95c-dfab-4559-b1a4-d68e4613c577",
+        "sourceLineageTag": "[dbo].[gold_dim_customer]",
+        "columns": [
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "lineageTag": "e134a561-03db-4ba2-befa-04382826d92b",
+            "sourceLineageTag": "customer_city",
+            "dataCategory": "City",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "lineageTag": "7ef18d11-1617-4e2c-aaf7-2b369244ca22",
+            "sourceLineageTag": "customer_state",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "7875b69c-4f04-4eba-bd90-eb187fb72af9",
+            "sourceLineageTag": "region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "customer_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "b77c26e4-ea50-49c6-9351-200fc30f7048",
+            "sourceLineageTag": "customer_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_dim_customer",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_dim_customer",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_dim_date",
+        "lineageTag": "4a5fb4ed-acf5-41d8-ab3a-f8dad48ad626",
+        "sourceLineageTag": "[dbo].[gold_dim_date]",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "date",
+            "formatString": "yyyy-mm-dd",
+            "lineageTag": "55ade81b-855e-4ea3-8514-14c1f25d86a8",
+            "sourceLineageTag": "date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "date_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "a7e758c6-4819-463d-a4c2-70cb9a60fca8",
+            "sourceLineageTag": "date_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "lineageTag": "9cba4659-ffc0-4ff2-89fc-17618287f0e5",
+            "sourceLineageTag": "year",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "formatString": "0",
+            "lineageTag": "02e0173a-3cdf-4ad1-ab51-08f8727679e6",
+            "sourceLineageTag": "quarter",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month",
+            "dataType": "int64",
+            "sourceColumn": "month",
+            "formatString": "0",
+            "lineageTag": "33c20e1f-99a0-401c-bee0-8ce74db804c2",
+            "sourceLineageTag": "month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sortByColumn": "month",
+            "lineageTag": "17b22925-f40c-40a0-8fe7-2cd1b5147566",
+            "sourceLineageTag": "month_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "lineageTag": "223d31bd-66ae-48f2-b245-76fe9c7ba8b4",
+            "sourceLineageTag": "year_month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "string",
+            "sourceColumn": "day_of_week",
+            "lineageTag": "a0242a23-a4f1-4bef-bde7-72b80ce6aea5",
+            "sourceLineageTag": "day_of_week",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "formatString": "0",
+            "lineageTag": "23b1f965-fd0c-4ca7-94f5-546cedca4f88",
+            "sourceLineageTag": "is_weekend",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_dim_date",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_dim_date",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_dim_product",
+        "lineageTag": "73e499e9-4720-4ee8-b044-9ef70b1bb9af",
+        "sourceLineageTag": "[dbo].[gold_dim_product]",
+        "columns": [
+          {
+            "name": "product_category",
+            "dataType": "string",
+            "sourceColumn": "product_category",
+            "lineageTag": "d658cf98-7947-4405-8ac5-4f7b3e56d473",
+            "sourceLineageTag": "product_category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_weight_g",
+            "dataType": "int64",
+            "sourceColumn": "product_weight_g",
+            "lineageTag": "9c494af5-5edf-40eb-b975-f2e6cc4d4e64",
+            "sourceLineageTag": "product_weight_g",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "product_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "52a0302c-6ee3-4133-b6ed-d118002b9bac",
+            "sourceLineageTag": "product_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_dim_product",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_dim_product",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_dim_seller",
+        "lineageTag": "b92625da-89c6-41b7-9702-fdc2738548c3",
+        "sourceLineageTag": "[dbo].[gold_dim_seller]",
+        "columns": [
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "lineageTag": "47a23454-a481-4e89-aa60-fa9cd83ffda9",
+            "sourceLineageTag": "seller_city",
+            "dataCategory": "City",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "lineageTag": "649910a3-9674-4aa3-b97c-54b2742fcb1d",
+            "sourceLineageTag": "seller_state",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "9c29ca5d-5a4e-40d2-abda-efa500b181ca",
+            "sourceLineageTag": "region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "seller_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "b4c92ad8-2ac0-4503-8e0b-c62b1f555277",
+            "sourceLineageTag": "seller_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_dim_seller",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_dim_seller",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "gold_fact_order_items",
+        "lineageTag": "5b8b4859-7ad1-4192-b901-a437e0ffdb38",
+        "sourceLineageTag": "[dbo].[gold_fact_order_items]",
+        "columns": [
+          {
+            "name": "order_item_id",
+            "dataType": "int64",
+            "sourceColumn": "order_item_id",
+            "formatString": "0",
+            "lineageTag": "6726b767-073a-4285-8ee6-374d6cc028a4",
+            "sourceLineageTag": "order_item_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "purchase_date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "purchase_date_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "c1497d30-25d5-425e-8ac9-64aa8e4baae3",
+            "sourceLineageTag": "purchase_date_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "lineageTag": "2fa23504-4fa1-45b1-b76f-bebfe76e1ce5",
+            "sourceLineageTag": "order_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "price",
+            "isAvailableInMdx": false,
+            "lineageTag": "18d01938-b834-4f98-a858-2e7685648863",
+            "sourceLineageTag": "price",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "freight_value",
+            "dataType": "decimal",
+            "isHidden": true,
+            "sourceColumn": "freight_value",
+            "isAvailableInMdx": false,
+            "lineageTag": "d2abc281-9ebd-4e2c-88f2-86dcac4d5b15",
+            "sourceLineageTag": "freight_value",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "delivery_days",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "f16bfcce-6771-4d64-b812-aaa8b3ae5c5a",
+            "sourceLineageTag": "delivery_days",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_late",
+            "dataType": "int64",
+            "sourceColumn": "is_late",
+            "formatString": "0",
+            "lineageTag": "a5ba14a5-75ba-415f-964d-7814f16bd85d",
+            "sourceLineageTag": "is_late",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "days_late",
+            "dataType": "int64",
+            "sourceColumn": "days_late",
+            "formatString": "0",
+            "lineageTag": "0e8d14f2-aaa7-4d1c-89a2-a2bb62932c6e",
+            "sourceLineageTag": "days_late",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "review_score",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "b18c8a73-8dbb-444c-ab15-bbe1ce143caa",
+            "sourceLineageTag": "review_score",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "order_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "order_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "55180617-e620-426d-bfe6-96e57be892f8",
+            "sourceLineageTag": "order_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "customer_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "629bcf85-899c-4043-80bf-dc54aec13d83",
+            "sourceLineageTag": "customer_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "seller_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "49798412-ae8c-439d-8dbc-74c236f48b81",
+            "sourceLineageTag": "seller_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "product_key",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "5b3c0191-1ada-4c83-9cb1-851ce01f55dc",
+            "sourceLineageTag": "product_key",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_fact_order_items",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_fact_order_items",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": "SUM(gold_fact_order_items[price])",
+            "formatString": "$#,0.00",
+            "lineageTag": "bcfc75b3-1b95-4594-92cb-bf14f10094fa",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Freight Total",
+            "expression": "SUM(gold_fact_order_items[freight_value])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "lineageTag": "4c31739d-ce1e-455b-b17d-ff6414995a52",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(gold_fact_order_items[order_key])",
+            "formatString": "#,0",
+            "lineageTag": "a64c22d2-a18a-401b-84ed-a7487aad6ba1",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Items Sold",
+            "expression": "COUNTROWS(gold_fact_order_items)",
+            "formatString": "#,0",
+            "lineageTag": "ce932a0b-15a9-4e34-a66a-4037a794a312",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE([GMV], [Orders])",
+            "formatString": "$#,0.00",
+            "lineageTag": "941d3739-2d77-48cf-80b2-eda703b50316",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": [
+              "",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(gold_fact_order_items[order_key]),",
+              "        gold_fact_order_items[is_late] IN {0, 1}",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "5636761f-1b59-4090-a93f-30a91e041d7c",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Late Orders",
+            "expression": [
+              "",
+              "    CALCULATE(",
+              "        DISTINCTCOUNT(gold_fact_order_items[order_key]),",
+              "        gold_fact_order_items[is_late] = 1",
+              "    )"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "0c5df2c3-dd0f-4798-8915-24567eb09197",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Late %",
+            "expression": "DIVIDE([Late Orders], [Delivered Orders])",
+            "formatString": "#,0.0%",
+            "lineageTag": "04382a0e-4bb6-4c9a-a5b5-43d217114a58",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Avg Delivery Days",
+            "expression": [
+              "",
+              "    AVERAGEX(",
+              "        VALUES(gold_fact_order_items[order_key]),",
+              "        CALCULATE(MAX(gold_fact_order_items[delivery_days]))",
+              "    )"
+            ],
+            "formatString": "#,0.00",
+            "lineageTag": "77d62171-e238-4696-b111-3ae6b5f3751a",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Avg Review Score",
+            "expression": [
+              "",
+              "    AVERAGEX(",
+              "        VALUES(gold_fact_order_items[order_key]),",
+              "        CALCULATE(MAX(gold_fact_order_items[review_score]))",
+              "    )"
+            ],
+            "formatString": "#,0.00",
+            "lineageTag": "6fb2dff3-c700-4371-a9be-dfb98e71bc60",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Freight Change",
+            "expression": "SELECTEDVALUE(gold_whatif_freight[freight_change], 0)",
+            "formatString": "\\$#,0.###############;(\\$#,0.###############);\\$#,0.###############",
+            "lineageTag": "7fcfac36-1526-474a-b847-9e39b3659edf",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Freight Total (what-if)",
+            "expression": "[Freight Total] * (1 + [Freight Change])",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "lineageTag": "c6beb503-8ab1-4229-bd5b-3ddd9e94a2f2",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Freight Delta",
+            "expression": "[Freight Total (what-if)] - [Freight Total]",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "lineageTag": "f9fcd7f7-e88d-490e-a3a5-089a61c7715f",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          },
+          {
+            "name": "Customer Spend (what-if)",
+            "expression": "[GMV] + [Freight Total (what-if)]",
+            "formatString": "\\$#,0;(\\$#,0);\\$#,0",
+            "lineageTag": "fa317668-88b2-40bd-83ad-760972f09965",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "gold_whatif_freight",
+        "lineageTag": "396ee540-227c-4abf-9ace-7e0e1d83966b",
+        "sourceLineageTag": "[dbo].[gold_whatif_freight]",
+        "columns": [
+          {
+            "name": "freight_change",
+            "dataType": "decimal",
+            "sourceColumn": "freight_change",
+            "formatString": "#,0%;-#,0%;#,0%",
+            "lineageTag": "355e6ecd-1f9a-429a-981e-6590c4b0d3fc",
+            "sourceLineageTag": "freight_change",
+            "summarizeBy": "sum",
+            "changedProperties": [
+              {
+                "property": "FormatString"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_whatif_freight",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_whatif_freight",
+              "expressionSource": "DirectLake - olist_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "80b076be-0922-b099-53ab-027b326bfe56",
+        "fromTable": "gold_fact_order_items",
+        "fromColumn": "purchase_date_key",
+        "toTable": "gold_dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "fa8f2373-20bc-70ef-3ac5-1a29eef42aa5",
+        "fromTable": "gold_fact_order_items",
+        "fromColumn": "customer_key",
+        "toTable": "gold_dim_customer",
+        "toColumn": "customer_key"
+      },
+      {
+        "name": "e6652c3d-975b-87e0-1b4b-a735f295a1cb",
+        "fromTable": "gold_fact_order_items",
+        "fromColumn": "seller_key",
+        "toTable": "gold_dim_seller",
+        "toColumn": "seller_key"
+      },
+      {
+        "name": "bef6804a-a04d-a61c-d98f-9cdc56fa1ddb",
+        "fromTable": "gold_fact_order_items",
+        "fromColumn": "product_key",
+        "toTable": "gold_dim_product",
+        "toColumn": "product_key"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Region_South",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "gold_dim_customer",
+            "filterExpression": "'gold_dim_customer'[region] = \"South\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "61f54fdd85ba4a4ea1fa432c044ed41c"
+          }
+        ]
+      },
+      {
+        "name": "Region_Southeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "gold_dim_customer",
+            "filterExpression": "'gold_dim_customer'[region] = \"Southeast\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "50da02e1830344118d61b8fa9254734b"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DirectLake - olist_lakehouse",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/fac1692f-656a-4908-9e7b-e276f208b4bc/1b77ddb3-163f-496b-8e5f-e740afc07865\", [HierarchicalNavigation=true])",
+          "in",
+          "    Source"
+        ],
+        "lineageTag": "13bd8f0c-1dbe-4ba5-9cb8-786eafe7127f",
+        "annotations": [
+          {
+            "name": "PBI_IncludeFutureArtifacts",
+            "value": "False"
+          },
+          {
+            "name": "PBI_RemovedChildren",
+            "value": "[{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_geolocation]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_order_payments]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_customers]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_sellers]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_products]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_customers]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_orders]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_geolocation]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_category_translation]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_order_reviews]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_sellers]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_products]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_orders]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_order_payments]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_order_reviews]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[silver_order_items]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[bronze_order_items]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[v1_gold_dim_seller]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[v1_gold_dim_product]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[v1_gold_dim_date]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[v1_gold_fact_order_items]\"}},\"objectType\":\"Table\"},{\"remoteItemId\":{\"analysisServicesObject\":{\"sourceName\":null,\"sourceLineageTag\":\"[dbo].[v1_gold_dim_customer]\"}},\"objectType\":\"Table\"}]"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DirectLake - olist_lakehouse\"]"
+      },
+      {
+        "name": "__LastRPTime",
+        "value": "134413904800178494"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DirectLakeOnOneLakeInWeb\",\"WebModelingEdit\",\"DaxQueryView_Desktop\"]"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Functions\",\"Shared Expressions\",\"Perspectives\",\"Relationships\",\"Roles\",\"Tables\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Tables/Calculation Items\",\"Translations\"]}"
+      }
+    ]
+  }
+}
